@@ -5,7 +5,7 @@
 # -----------------------------------------------------
 
 module "oidc_provider" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-openid-connect-provider-aws.git?ref=77e6c1b89331ed1cbcf8f69c5399a0f79db46dc0"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-openid-connect-provider-aws.git?ref=v1.1.0"
 
   context         = module.this.context
   url             = var.oidc_url
@@ -14,7 +14,7 @@ module "oidc_provider" {
 }
 
 module "role" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=c6bc7003dc846b588c7334180f80217a3bad08f1"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-aws.git?ref=v1.1.0"
 
   context              = module.this.context
   assume_role_policy   = data.aws_iam_policy_document.github_trust.json
@@ -25,7 +25,7 @@ module "role" {
 }
 
 module "role_policy" {
-  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-aws.git?ref=b0613be694daf7898f1b7a446cd1cf9808c24eab"
+  source = "git::https://github.com/PlatformStackPulse/tf-atom-iam-role-policy-aws.git?ref=v1.1.0"
 
   context   = module.this.context
   role_name = module.role.role_name
